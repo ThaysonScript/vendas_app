@@ -12,6 +12,11 @@ class CartBottomBanner extends StatelessWidget {
       builder: (context, cartViewModel, child) {
         final hasItems = cartViewModel.items.isNotEmpty;
         final theme = Theme.of(context);
+        final primary = theme.colorScheme.primary;
+        final onPrimary = theme.colorScheme.onPrimary;
+        final gradientEnd = theme.brightness == Brightness.dark
+            ? Color.lerp(primary, Colors.black, 0.15)!
+            : Color.lerp(primary, Colors.white, 0.12)!;
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
@@ -31,81 +36,89 @@ class CartBottomBanner extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [theme.colorScheme.primary, theme.colorScheme.primary.withBlue(220)],
+                    colors: [primary, gradientEnd],
                   ),
                   borderRadius: BorderRadius.circular(16.0),
                   boxShadow: [
                     BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                      color: primary.withValues(alpha: 0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),
                   ],
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), shape: BoxShape.circle),
-                          child: const Icon(Icons.shopping_cart, color: Colors.white, size: 24),
-                        ),
-                        const SizedBox(width: 12),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 250),
-                              transitionBuilder: (child, animation) {
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: ScaleTransition(
-                                    scale: animation.drive(Tween<double>(begin: 0.9, end: 1.0)),
-                                    child: child,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(color: onPrimary.withValues(alpha: 0.2), shape: BoxShape.circle),
+                            child: Icon(Icons.shopping_cart, color: onPrimary, size: 24),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 250),
+                                  transitionBuilder: (child, animation) {
+                                    return FadeTransition(
+                                      opacity: animation,
+                                      child: ScaleTransition(
+                                        scale: animation.drive(Tween<double>(begin: 0.9, end: 1.0)),
+                                        child: child,
+                                      ),
+                                    );
+                                  },
+                                  child: Text(
+                                    '${cartViewModel.totalItemsCount} ${cartViewModel.totalItemsCount == 1 ? "item" : "itens"} no carrinho',
+                                    key: ValueKey<int>(cartViewModel.totalItemsCount),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: onPrimary.withValues(alpha: 0.75),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
-                                );
-                              },
-                              child: Text(
-                                '${cartViewModel.totalItemsCount} ${cartViewModel.totalItemsCount == 1 ? "item" : "itens"} no carrinho',
-                                key: ValueKey<int>(cartViewModel.totalItemsCount),
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
                                 ),
-                              ),
-                            ),
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 300),
-                              transitionBuilder: (child, animation) {
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: SlideTransition(
-                                    position: Tween<Offset>(
-                                      begin: const Offset(0.0, 0.3),
-                                      end: Offset.zero,
-                                    ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutBack)),
-                                    child: child,
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  transitionBuilder: (child, animation) {
+                                    return FadeTransition(
+                                      opacity: animation,
+                                      child: SlideTransition(
+                                        position: Tween<Offset>(
+                                          begin: const Offset(0.0, 0.3),
+                                          end: Offset.zero,
+                                        ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutBack)),
+                                        child: child,
+                                      ),
+                                    );
+                                  },
+                                  child: Text(
+                                    CurrencyHelper.format(cartViewModel.totalAmount),
+                                    key: ValueKey<String>(cartViewModel.totalAmount.toStringAsFixed(2)),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: onPrimary, fontSize: 18, fontWeight: FontWeight.bold),
                                   ),
-                                );
-                              },
-                              child: Text(
-                                CurrencyHelper.format(cartViewModel.totalAmount),
-                                key: ValueKey<String>(cartViewModel.totalAmount.toStringAsFixed(2)),
-                                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: theme.colorScheme.primary,
+                        backgroundColor: onPrimary,
+                        foregroundColor: primary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
                         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),

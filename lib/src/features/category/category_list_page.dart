@@ -68,6 +68,7 @@ class CategoryListPage extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
 
+          final colorScheme = Theme.of(context).colorScheme;
           final categories = viewModel.categories;
 
           if (categories.isEmpty) {
@@ -78,14 +79,14 @@ class CategoryListPage extends StatelessWidget {
                   Icon(
                     Icons.category_outlined,
                     size: 64,
-                    color: Colors.grey[400],
+                    color: colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     'Nenhuma categoria cadastrada',
                     style: TextStyle(
                       fontSize: 18,
-                      color: Colors.grey[600],
+                      color: colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -114,11 +115,11 @@ class CategoryListPage extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.edit, color: Colors.blue),
+                        icon: Icon(Icons.edit, color: colorScheme.primary),
                         onPressed: () => _showCategoryDialog(context, category: category),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: Icon(Icons.delete, color: colorScheme.error),
                         onPressed: () {
                           showDialog(
                             context: context,
@@ -132,8 +133,8 @@ class CategoryListPage extends StatelessWidget {
                                 ),
                                 ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.red,
-                                    foregroundColor: Colors.white,
+                                    backgroundColor: colorScheme.error,
+                                    foregroundColor: colorScheme.onError,
                                   ),
                                   onPressed: () {
                                     viewModel.deleteCategory(category.id);

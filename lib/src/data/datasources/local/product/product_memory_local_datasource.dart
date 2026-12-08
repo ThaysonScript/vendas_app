@@ -15,7 +15,8 @@ class ProductMemoryLocalDatasource implements ProductLocalDatasource {
       ProductModel(
         name: 'Cadeira Ergonomica',
         price: 1200.0,
-        imageUrl: 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?q=80&w=600&auto=format&fit=crop',
+        // URL inválida de propósito para demonstrar o fallback de imagem.
+        imageUrl: 'https://example.invalid/cadeira-ergonomica.jpg',
         category: 'Móveis',
       ),
       ProductModel(
@@ -35,6 +36,7 @@ class ProductMemoryLocalDatasource implements ProductLocalDatasource {
         price: 250.0,
         imageUrl: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?q=80&w=600&auto=format&fit=crop',
         category: 'Informática',
+        isFavorite: true,
       ),
     ]);
   }

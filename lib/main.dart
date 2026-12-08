@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'src/app.dart';
+import 'src/data/database/app_database.dart';
 
 void main() {
-  runApp(const App());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(App(database: AppDatabase()));
 }

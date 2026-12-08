@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:vendas_app/src/application/helpers/currency_helper.dart';
 import 'package:vendas_app/src/models/client_model.dart';
 import 'package:vendas_app/src/features/cart/cart_viewmodel.dart';
 import 'package:vendas_app/src/features/client/client_viewmodel.dart';
@@ -55,7 +56,7 @@ class CartPage extends StatelessWidget {
                       return ListTile(
                         title: Text(item.product.name),
                         subtitle: Text(
-                          'Unitário: R\$ ${item.product.price.toStringAsFixed(2)} | Total: R\$ ${item.total.toStringAsFixed(2)}',
+                          'Unitário: ${CurrencyHelper.format(item.product.price)} | Total: ${CurrencyHelper.format(item.total)}',
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -112,7 +113,7 @@ class CartPage extends StatelessWidget {
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                           Text(
-                            'R\$ ${cartViewModel.totalAmount.toStringAsFixed(2)}',
+                            CurrencyHelper.format(cartViewModel.totalAmount),
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,

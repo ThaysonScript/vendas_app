@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:vendas_app/src/application/helpers/currency_helper.dart';
 import 'package:vendas_app/src/features/order/order_viewmodel.dart';
 import 'package:vendas_app/src/features/cart/widgets/cart_bottom_banner.dart';
 
@@ -29,7 +30,7 @@ class OrderListPage extends StatelessWidget {
                       'Cliente: ${order.client.name}\nData: ${order.date.day}/${order.date.month}/${order.date.year}',
                     ),
                     trailing: Text(
-                      'R\$ ${order.totalAmount.toStringAsFixed(2)}',
+                      CurrencyHelper.format(order.totalAmount),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     onTap: () {

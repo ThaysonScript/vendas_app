@@ -75,7 +75,7 @@ class _MenuListTile extends StatelessWidget {
     return Card(
       child: ListTile(
         onTap: onTap,
-        leading: Icon(icon),
+        leading: Icon(icon, color: color),
         title: Text(label, style: const TextStyle(fontSize: 18)),
       ),
     );
