@@ -13,6 +13,24 @@ class ClientModel {
     required this.phone,
   }) : id = id ?? const Uuid().v4();
 
+  factory ClientModel.fromMap(Map<String, dynamic> map) {
+    return ClientModel(
+      id: map['id'] as String?,
+      name: map['name'] as String? ?? '',
+      email: map['email'] as String? ?? '',
+      phone: map['phone'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'phone': phone,
+    };
+  }
+
   ClientModel copyWith({
     String? id,
     String? name,

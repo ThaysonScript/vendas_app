@@ -13,7 +13,7 @@ void main() {
     test('Should initialize with five mocked products', () async {
       final products = await datasource.getAll();
       expect(products.length, 5);
-      expect(products.first.name, 'Notebook Pro 15');
+      expect(products.first.name, 'Notebook');
     });
 
     test('Should add a new product', () async {

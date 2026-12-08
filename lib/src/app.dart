@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vendas_app/src/application/ui/ui_config.dart';
+import 'package:vendas_app/src/data/datasources/local/database/app_database.dart';
 
 import 'dependencies.dart';
 import 'features/client/client_list_page.dart';
@@ -14,13 +17,28 @@ import 'features/product/product_list_page.dart';
 import 'features/category/category_list_page.dart';
 import 'features/settings/settings_viewmodel.dart';
 
-class App extends StatelessWidget {
-  const App({super.key});
+class App extends StatefulWidget {
+  final AppDatabase database;
+
+  const App({super.key, required this.database});
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final _providers = appProviders(widget.database);
+
+  @override
+  void dispose() {
+    unawaited(widget.database.close());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: appProviders,
+      providers: _providers,
       child: Consumer<SettingsViewModel>(
         builder: (context, settingsViewModel, child) {
           return MaterialApp(
